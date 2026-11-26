@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "customer-compass"
+version = "0.1.0"
+description = "Turn a plain orders export into RFM segments, lifetime value, churn signals, segment migration and ready-to-use campaign lists in one command."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Kevin Vasilescu" }]
+keywords = ["rfm", "customer-segmentation", "customer-lifetime-value", "churn", "ecommerce", "marketing-analytics", "retention"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Typing :: Typed",
+]
+dependencies = ["pandas>=2.0", "typer>=0.12"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff", "build", "twine", "pip-audit"]
+
+[project.scripts]
+compass = "customer_compass.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/kevin-vasilescu/customer-compass"
+Issues = "https://github.com/kevin-vasilescu/customer-compass/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/customer_compass"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
